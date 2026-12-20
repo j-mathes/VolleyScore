@@ -73,8 +73,8 @@ function renderScoreboard() {
   $("btnToB").classList.toggle("to-exhausted", activeSet && (activeSet.timeoutsB >= state.effectiveTimeoutsPerSet || !state.timeoutAllowedInTripleBall));
 
   // Sub exhausted / fair-play-blocked highlight
-  $("btnSubA").classList.toggle("sub-exhausted", activeSet && (activeSet.subsA >= state.subsPerSet || !state.subsAllowedInActiveSet));
-  $("btnSubB").classList.toggle("sub-exhausted", activeSet && (activeSet.subsB >= state.subsPerSet || !state.subsAllowedInActiveSet));
+  $("btnSubA").classList.toggle("sub-exhausted", activeSet && (activeSet.subsA >= state.subsPerSet || !state.subsAllowedInActiveSet || !state.subsAllowedInTripleBall));
+  $("btnSubB").classList.toggle("sub-exhausted", activeSet && (activeSet.subsB >= state.subsPerSet || !state.subsAllowedInActiveSet || !state.subsAllowedInTripleBall));
 
   // Serve dot — in triple ball shows which team owns the current 3-ball half (phases 0-2 or 3-5);
   // in standard play shows last scorer
@@ -173,8 +173,8 @@ function renderScoreboard() {
   });
   // Apply additional restrictions on top of the base disabled state
   if (scoringActive) {
-    $("btnSubA").disabled = !state.subsAllowedInActiveSet;
-    $("btnSubB").disabled = !state.subsAllowedInActiveSet;
+    $("btnSubA").disabled = !state.subsAllowedInActiveSet || !state.subsAllowedInTripleBall;
+    $("btnSubB").disabled = !state.subsAllowedInActiveSet || !state.subsAllowedInTripleBall;
     $("btnToA").disabled = !state.timeoutAllowedInTripleBall;
     $("btnToB").disabled = !state.timeoutAllowedInTripleBall;
   }
@@ -183,8 +183,11 @@ function renderScoreboard() {
   $("navLogBtn").hidden = false;
   $("navRemarksBtn").hidden = false;
   $("navServeTimerBtn").hidden = currentPage !== "score";
-  $("navServeTimerBtn").disabled = !hasActiveSet || isGameOver;
-  if (!hasActiveSet || isGameOver) closeServeTimer();
+  var serveTimerBlocked = hasActiveSet && !isGameOver && !state.serveTimerAllowed;
+  $("navServeTimerBtn").disabled = !hasActiveSet || isGameOver || serveTimerBlocked;
+  if (serveTimerBlocked) $("navServeTimerBtn").title = "Serve timer \u2014 available when a serve is next";
+  else $("navServeTimerBtn").removeAttribute("title");
+  if (!hasActiveSet || isGameOver || serveTimerBlocked) closeServeTimer();
 
   // ---- Win condition glow -----------------------------------------------
   var winA = !isGameOver && state.setWinConditionMet && state.setWinnerTeam === "A";

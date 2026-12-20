@@ -1,6 +1,6 @@
 ﻿# VolleyScore
 
-**Version 42**
+**Version 43**
 
 Browser-based volleyball scorekeeper. No install, no build step — open `index.html` in any modern browser or use the hosted version:
 
@@ -346,7 +346,7 @@ An optional large on-screen countdown for timeouts — on by default.
 
 A quick on-screen reference for the 8-second serve limit. It is never recorded in the match data.
 
-- The orange **8 🕗** button sits to the left of **Match Log** in the nav bar. It is only enabled while a set is in progress.
+- The orange **8 🕗** button sits to the left of **Match Log** in the nav bar. It is only enabled while a set is in progress, and in [Triple Ball](#triple-ball) only when a serve is next (phase 0 or 3) — it is disabled, and closes if open, during the toss phases.
 - Tap it to open a large count-up that starts at **1** (the way a referee counts in their head) and adds a second every second. The number is **green** through 8.
 - From 9 on it turns **red** and pulses on every tick, with no minus sign.
 - **Pause** freezes the count (the button changes to **Resume** and glows); tap again to continue. **End Count** closes it.
@@ -406,7 +406,7 @@ A scrolling column (landscape) or strip (portrait) between the team panels shows
 
 ### Timeouts & Substitutions
 
-Only allowed at phase 0 (before A serves) or phase 3 (before B serves). TO and Sub buttons disable at all other phases.
+Only allowed at phase 0 (before A serves) or phase 3 (before B serves). TO and Sub buttons disable at all other phases, and the [Serve Timer](#serve-timer) is only available at those same two phases.
 
 ### Penalties
 

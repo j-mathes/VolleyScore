@@ -241,6 +241,9 @@ function deriveGameState(timeline) {
   if (startEv.variation === "triplebal" && activeSetNumber) {
     timeoutAllowedInTripleBall = (tripleBallPhase === 0 || tripleBallPhase === 3);
   }
+  // Substitutions and the 8-second serve timer follow the same moments: only when a serve is next
+  var subsAllowedInTripleBall = timeoutAllowedInTripleBall;
+  var serveTimerAllowed = timeoutAllowedInTripleBall;
 
   // ---- Scoring rules & win condition detection ----------------------------
   var rawSetWinScore     = startEv.setWinScore     !== undefined ? startEv.setWinScore     : 25;
@@ -320,6 +323,8 @@ function deriveGameState(timeline) {
     subsGrantedForSet: subsGrantedForSet,
     fairPlayNote: fairPlayNote,
     timeoutAllowedInTripleBall: timeoutAllowedInTripleBall,
+    subsAllowedInTripleBall: subsAllowedInTripleBall,
+    serveTimerAllowed: serveTimerAllowed,
     // Scoring rules
     setWinScore: rawSetWinScore,
     setWinBy: rawSetWinBy,

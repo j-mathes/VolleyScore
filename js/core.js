@@ -44,7 +44,7 @@ var LS_CURRENT = "vs_current";    // ID of current/last active game
 var LS_SETTINGS = "vs_settings";  // user settings
 
 // App version — bump this (and CACHE_VERSION in sw.js) with every deployment
-var APP_VERSION = "42";
+var APP_VERSION = "43";
 
 var GITHUB_URL = "https://github.com/j-mathes/VolleyScore";
 

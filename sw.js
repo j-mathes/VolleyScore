@@ -6,7 +6,7 @@
 
 "use strict";
 
-var CACHE_VERSION = "v42";
+var CACHE_VERSION = "v43";
 var CACHE_NAME    = "volleyscore-" + CACHE_VERSION;
 
 var CORE_ASSETS = [

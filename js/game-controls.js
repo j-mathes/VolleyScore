@@ -363,6 +363,11 @@ function dispatchSub(team) {
     }
     return;
   }
+  // Triple ball timing check — same rule as timeouts: only before a serve (phase 0 or 3)
+  if (!state.subsAllowedInTripleBall) {
+    alert("In triple ball, substitutions can only be made at the end of a 3-ball sequence \u2014 after the last toss, before the next serve.");
+    return;
+  }
   var activeSet = state.sets.find(function (s) { return s.setNumber === state.activeSetNumber; });
   if (!activeSet) return;
   var used = pickTeam(team, activeSet.subsA, activeSet.subsB);
